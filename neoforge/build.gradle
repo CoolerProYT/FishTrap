@@ -16,6 +16,7 @@ dependencies {
     compileOnly("maven.modrinth:jade:${jade_version}+neoforge")
 
     // In the dev runs only (runClient/runServer/runData); not published as dependencies of the mod.
+    localRuntime("com.coolerpromc.mctest:mctest-neoforge-${minecraft_version}:26.4.0.1") { transitive = false }
 //    localRuntime("mezz.jei:jei-${dependencies_mc_version}-neoforge:${jei_version}")
 //    localRuntime("maven.modrinth:jade:${jade_version}+neoforge")
 }

@@ -10,9 +10,9 @@ import com.coolerpromc.fishtrap.upgrade.NetStyle;
 import com.coolerpromc.fishtrap.upgrade.NetType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -215,7 +215,7 @@ public class FishTrapBlockEntity extends BlockEntity implements MenuProvider {
             }
         }
 
-        level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 12 * rolls, 0.3, 0.15, 0.2, 0.05);
+        level.sendParticles(BubbleColumnUpParticleOptions.HALF_POP, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 12 * rolls, 0.3, 0.15, 0.2, 0.05);
         level.playSound(null, pos, SoundEvents.FISHING_BOBBER_SPLASH, SoundSource.BLOCKS, 0.35F, 0.8F + level.getRandom().nextFloat() * 0.4F);
     }
 
@@ -283,7 +283,7 @@ public class FishTrapBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveCustomOnly(registries);
     }
 

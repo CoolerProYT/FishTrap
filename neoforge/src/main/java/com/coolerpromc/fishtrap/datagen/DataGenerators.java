@@ -18,7 +18,7 @@ public class DataGenerators {
         event.createProvider(ModNetProvider::new);
         event.createProvider(ModItemTagsProvider::new);
         event.createProvider(ModBiomeTagsProvider::new);
-        event.createReloadableRegistryObjects(new RegistrySetBuilder()
+        event.getDefaultPackGenerator().createReloadableRegistryObjects(new RegistrySetBuilder()
                 .add(Registries.LOOT_TABLE, ModLootTableProvider.create())
                 .add(Registries.ADVANCEMENT, ModAdvancementProvider.create())
                 .add(ModRecipeProvider.create()));

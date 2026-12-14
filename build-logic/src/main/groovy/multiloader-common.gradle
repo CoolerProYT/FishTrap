@@ -15,6 +15,13 @@ java {
 
 repositories {
     maven {
+        name = 'CoolerProMC'
+        url = 'https://maven.coolerpromc.com/releases'
+        content {
+            includeGroup 'com.coolerpromc.mctest'
+        }
+    }
+    maven {
         name = 'BlameJared (JEI)'
         url = 'https://maven.blamejared.com/'
         content {

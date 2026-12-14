@@ -2,7 +2,6 @@ package com.coolerpromc.fishtrap.platform.services.client;
 
 import com.coolerpromc.fishtrap.network.HandledCustomPacketPayload;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -90,6 +89,6 @@ public interface IRegistryHelper {
 
     @FunctionalInterface
     interface ModGuiLayer {
-        void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker);
+        void render(GuiGraphicsExtractor graphics);
     }
 }
